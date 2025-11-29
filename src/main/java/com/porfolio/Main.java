@@ -33,13 +33,14 @@ public class Main {
                     .forEach(optionInterface -> System.out.println(optionInterface.getMessage()));
 
             option = sc.nextInt();
+            sc.nextLine();
 
             OptionType optionType = OptionType.getOptionType(option);
 
             OptionInterface selectedOptionInterface = strategyOptionsMap.get(optionType);
 
             if (selectedOptionInterface != null) {
-                selectedOptionInterface.execute();
+                selectedOptionInterface.execute(sc);
             }
         }
 

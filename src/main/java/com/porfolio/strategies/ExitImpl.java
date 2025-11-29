@@ -1,5 +1,7 @@
 package com.porfolio.strategies;
 
+import java.util.Scanner;
+
 import com.porfolio.enums.OptionType;
 
 public class ExitImpl implements OptionInterface {
@@ -10,9 +12,8 @@ public class ExitImpl implements OptionInterface {
     }
 
     @Override
-    public void execute() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'execute'");
+    public void execute(Scanner scanner) {
+        System.out.println("Exiting...");
     }
 
     @Override

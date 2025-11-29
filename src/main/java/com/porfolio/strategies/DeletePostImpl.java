@@ -1,5 +1,7 @@
 package com.porfolio.strategies;
 
+import java.util.Scanner;
+
 import com.porfolio.enums.OptionType;
 
 public class DeletePostImpl implements OptionInterface {
@@ -10,7 +12,7 @@ public class DeletePostImpl implements OptionInterface {
     }
 
     @Override
-    public void execute() {
+    public void execute(Scanner scanner) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'execute'");
     }
