@@ -16,6 +16,8 @@ import com.porfolio.strategies.OptionInterface;
 import com.porfolio.strategies.UpdatePostImpl;
 
 public class Main {
+    public static final String FILE_PATH = "src/main/resources/posts.json";
+
     public static void main(String[] args) {
         List<OptionInterface> strategyOptions = List.of(new AddPostImpl(), new DeletePostImpl(), new ExitImpl(),
                 new GetPostsImpl(), new UpdatePostImpl());

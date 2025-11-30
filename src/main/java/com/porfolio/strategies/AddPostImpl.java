@@ -11,8 +11,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.porfolio.enums.OptionType;
 import com.porfolio.models.Post;
 
+import static com.porfolio.Main.FILE_PATH;
+
 public class AddPostImpl implements OptionInterface {
-    private final String FILE_PATH = "src/main/resources/posts.json";
     private final ObjectMapper objectMapper;
 
     public AddPostImpl() {
