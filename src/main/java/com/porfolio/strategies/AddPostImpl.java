@@ -43,6 +43,7 @@ public class AddPostImpl implements OptionInterface {
             posts.add(new Post(message));
 
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, posts);
+            System.out.println("Post created successfully");
         } catch (IOException e) {
             System.out.println(e.getMessage());
         }

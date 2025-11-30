@@ -48,7 +48,7 @@ public class DeletePostImpl implements OptionInterface {
 
             posts.remove(i);
             objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, posts);
-            System.out.println("Post deleted");
+            System.out.println("Post deleted successfully");
 
         } catch (IOException e) {
             System.out.println(e.getMessage());
