@@ -1,26 +1,16 @@
 package com.porfolio.strategies;
 
-import static com.porfolio.Main.FILE_PATH;
-
-import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import java.util.stream.IntStream;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.porfolio.enums.OptionType;
 import com.porfolio.models.Post;
+import com.porfolio.repositories.PostRepository;
+import com.porfolio.utils.InputUtils;
 
 public class DeletePostImpl implements OptionInterface {
-    private final ObjectMapper objectMapper;
-
-    public DeletePostImpl() {
-        this.objectMapper = new ObjectMapper();
-    }
-
     @Override
     public String getMessage() {
         return getOptionType().getValue().toString().concat(": Delete Post");
@@ -28,27 +18,24 @@ public class DeletePostImpl implements OptionInterface {
 
     @Override
     public void execute(Scanner scanner) {
-        File file = new File(FILE_PATH);
         List<Post> posts;
 
         try {
-            if (file.exists()) {
-                posts = objectMapper.readValue(file, new TypeReference<>() {
-                });
-            } else {
-                posts = new ArrayList<>();
-            }
+            posts = PostRepository.load();
 
             System.out.println("Which post do you want to delete? ");
             IntStream.range(0, posts.size())
                     .forEach(i -> System.out.println(i + ": " + posts.get(i).getMessage()));
 
-            int i = scanner.nextInt();
-            scanner.nextLine();
+            int i = InputUtils.readInt(scanner);
 
-            posts.remove(i);
-            objectMapper.writerWithDefaultPrettyPrinter().writeValue(file, posts);
-            System.out.println("Post deleted successfully");
+            if (i >= posts.size() || i < 0) {
+                System.out.println("Post not found");
+            } else {
+                posts.remove(i);
+                PostRepository.save(posts);
+                System.out.println("Post deleted successfully");
+            }
 
         } catch (IOException e) {
             System.out.println(e.getMessage());

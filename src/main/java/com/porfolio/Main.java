@@ -14,6 +14,7 @@ import com.porfolio.strategies.ExitImpl;
 import com.porfolio.strategies.GetPostsImpl;
 import com.porfolio.strategies.OptionInterface;
 import com.porfolio.strategies.UpdatePostImpl;
+import com.porfolio.utils.InputUtils;
 
 public class Main {
     public static final String FILE_PATH = "src/main/resources/posts.json";
@@ -34,8 +35,7 @@ public class Main {
             strategyOptions.stream().sorted(Comparator.comparingInt(value -> value.getOptionType().getValue()))
                     .forEach(optionInterface -> System.out.println(optionInterface.getMessage()));
 
-            option = sc.nextInt();
-            sc.nextLine();
+            option = InputUtils.readInt(sc);
 
             OptionType optionType = OptionType.getOptionType(option);
 
